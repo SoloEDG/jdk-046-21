@@ -5,6 +5,7 @@ import { FUEL_CAPACITY, PlanPanel } from '../features/maneuvers';
 import { OrbitPanel, port, portState } from '../features/orbits';
 import { OrdersPanel } from '../features/orders';
 import { ReplayPanel, sampleVoyage } from '../features/replay';
+import { BillingPanel } from '../features/billing';
 import { useFreight } from './useFreight';
 
 export function App() {
@@ -42,6 +43,7 @@ export function App() {
         <CargoPanel ids={session.cargoIds} order={session.order} locked={Boolean(flight)} onToggle={game.cargo} />
         <ReplayPanel voyage={session.archive} cursor={cursor} playing={game.playing} locked={Boolean(flight)}
           onSeek={game.seek} onPlay={game.play} />
+        <BillingPanel archive={session.archive} />
       </aside>
     </div>
   </main>;

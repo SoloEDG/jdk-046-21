@@ -1,6 +1,6 @@
 import type { Vec } from './geometry';
 
-export type PortId = 'dawn' | 'jade' | 'ember';
+export type PortId = 'dawn' | 'jade' | 'ember' | 'relay';
 
 export interface Contract {
   id: string;
@@ -53,6 +53,14 @@ export interface Voyage {
   events: readonly FlightEvent[];
   result: FlightResult;
   reward: number;
+  /** 起航时实际在舱的全部托运件（含订单之外的搭运件） */
+  cargoIds?: readonly string[];
+  /** 本次航程实际执行的计划（用于实飞-计划偏差核对） */
+  plan?: FlightPlan;
+  /** 全程累计耗油（多段补给航程为各点火耗油之和）；缺省时由首尾燃料差推算 */
+  fuelUsed?: number;
+  /** 航程中途的加油点停靠记录 */
+  refuelStops?: readonly { port: PortId; time: number; fuelAfter: number }[];
 }
 
 export interface Ship {

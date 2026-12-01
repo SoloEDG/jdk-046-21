@@ -61,5 +61,5 @@ export function simulateVoyage({ id, order, plan, cargoIds, time, fuel }: Input)
     next = Math.min(next + STEP, upcoming?.time ?? Infinity, limit);
   }
 
-  return { id, origin: order.origin, order, frames, events, result, reward };
+  return { id, origin: order.origin, order, frames, events, result, reward, cargoIds, plan };
 }
